@@ -81,3 +81,45 @@ def Moh_safi_i_cek_voucher(kode, pelanggan):
         return False
     else:
         return True
+
+# Muammar - 
+def muam_mar_laporan_harian(M_mode, M_pelanggan, M_jumlah, M_subtotal, M_diskon, M_voucher, M_biaya, M_total):
+    
+    if M_mode == "struk":
+        M_struk = "===== STRUK WARKOP WALIKOTA =====\n"
+        M_struk += "Pelanggan : " + M_pelanggan + "\n"
+       
+        for i in range(len(M_jumlah)):
+            if M_jumlah[i] > 0:
+                M_harga = M_jumlah[i] * harga[i]
+                M_struk += nama_menu[i] + " x " + str(M_jumlah[i])
+                M_struk += " = Rp." + str(M_harga) + "\n"
+
+        M_struk += "Subtotal: Rp." + str(M_subtotal) + "\n"
+        M_struk += "Diskon: Rp." + str(M_diskon) + "\n"
+        M_struk += "Voucher: Rp." + str(M_voucher) + "\n"
+        M_struk += "Layanan: Rp." + str(M_biaya) + "\n"
+        M_struk += "Total Bayar: Rp." + str(M_total) + "\n"
+
+        print(M_struk)
+
+        M_file = open(nama_file, "a")
+        M_file.write(M_struk)
+        M_file.close()
+
+        print("Struk berhasil disimpan.")
+
+    elif M_mode == "tutup":
+        pendapatan = 0
+        M_file = open(nama_file, "r")
+
+        for M_baris in M_file:
+            if M_baris.startswith("Total Bayar: Rp."):
+                M_nominal = M_baris.split("Rp.")[1].strip()
+                pendapatan += int(M_nominal)
+
+        M_file.close()
+        print("\nTotal Pendapatan Harian: Rp.", pendapatan)
+
+M_file = open(nama_file, "a")
+M_file.close()
