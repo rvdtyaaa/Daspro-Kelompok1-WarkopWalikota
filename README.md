@@ -4,8 +4,8 @@
 <!-- Moh.Safi'i - 246250092 -->
 <!-- Muammar - 236250045 -->
 
-<!-- jamal - Menghitung Diskon dan Biaya -->
-fungsi jamal_hitung_diskon.
+<!-- jamal - Fungsi Diskon & Biaya Varian -->
+# Fungsi jamal_hitung_diskon_biaya
 Fungsi ini bertugas menghitung besarnya potongan harga yang berhak diterima pelanggan berdasarkan total belanja dan jenis pesanan.
 Pada fungsi ini terdapat beberapa aturan perhitungan.
 Pertama, jika total belanja mencapai atau melebihi 50.000, pelanggan berhak mendapatkan diskon sebesar 10%.
@@ -17,8 +17,8 @@ Jika tidak ada syarat yang terpenuhi, maka fungsi akan mengembalikan nilai total
 Namun, jika salah satu atau lebih syarat terpenuhi, fungsi akan menerapkan diskon secara bertahap dan mengembalikan nilai total yang sudah dikurangi potongan harga.
 Apabila pelanggan memenuhi syarat diskon, pesan informasi besarnya diskon yang didapatkan akan ditampilkan pada layar.
 
-<!-- Moh.safi'i - Pemeriksaan Voucher -->
-fungsi ketiga dikerjakan oleh Moh. Safi'i, yaitu fungsi Moh_safi_i_cek_voucher.
+<!-- Moh.safi'i - Fungsi Validasi String Voucher -->
+# Fungsi Moh_safi_i_cek_voucher.
 Fungsi ini bertugas memeriksa apakah kode voucher yang dimasukkan pelanggan valid atau tidak.
 Pada fungsi ini terdapat beberapa aturan pemeriksaan.
 Pertama, kode voucher harus memiliki panjang delapan karakter.
@@ -30,7 +30,8 @@ Jika salah satu aturan tidak terpenuhi, fungsi akan mengembalikan nilai False.
 Namun, jika seluruh aturan terpenuhi, fungsi akan mengembalikan nilai True.
 Apabila voucher dinyatakan valid, pelanggan akan mendapatkan potongan pembayaran sebesar lima ribu rupiah.
 
-<!-- Muammar - Laporan Harian -->
+<!-- Muammar - Fungsi Struk & File I/O Laporan -->
+# muam_mar_laporan_harian
 Fungsi ini bertugas untuk membuat struk pembayaran pelanggan, menyimpan riwayat transaksi ke dalam file, serta menghitung total pendapatan harian ketika kasir ditutup.
 Pada fungsi ini terdapat dua proses utama yang dijalankan berdasarkan parameter M_mode, yaitu proses pembuatan struk dan proses penutupan kasir.
 Pertama, jika nilai M_mode adalah "struk", maka program akan membuat struk pembayaran yang berisi nama pelanggan, daftar menu yang dipesan, jumlah pesanan, harga setiap menu, subtotal, diskon, voucher, biaya layanan, dan total pembayaran.
@@ -41,7 +42,8 @@ Untuk melakukan perhitungan tersebut, digunakan perulangan for dan kondisi if de
 Selanjutnya, nominal pembayaran diubah menjadi bilangan menggunakan fungsi int(), kemudian dijumlahkan ke dalam variabel pendapatan menggunakan operator +=. Setelah seluruh transaksi selesai dihitung, program menampilkan total pendapatan harian dan menutup file menggunakan perintah close().
 Dengan adanya fungsi ini, proses pencatatan transaksi menjadi lebih mudah karena setiap pembayaran pelanggan dapat disimpan sebagai riwayat transaksi dan total pendapatan dapat diketahui ketika kasir ditutup.
 
-<!-- Fungsi Raditya – Proses Pemesanan -->
+<!-- Fungsi Raditya – Fungsi Menu & Validasi Stok -->
+# raditya_proses_pesanan
 saya bertanggung jawab membuat fungsi proses pemesanan dengan nama raditya_proses_pesanan.
 Fungsi ini bertugas mengatur proses pemilihan makanan dan minuman oleh pelanggan.
 Pertama, saya membuat variabel jumlah yang berisi empat angka nol. Variabel ini digunakan untuk mencatat jumlah pesanan dari masing-masing menu.
