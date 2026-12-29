@@ -44,4 +44,22 @@ Namun, jika seluruh aturan terpenuhi, fungsi akan mengembalikan nilai True.
 
 Apabila voucher dinyatakan valid, pelanggan akan mendapatkan potongan pembayaran sebesar lima ribu rupiah.
 
+#Muammar
+Fungsi ini bertugas untuk membuat struk pembayaran pelanggan, menyimpan riwayat transaksi ke dalam file, serta menghitung total pendapatan harian ketika kasir ditutup.
+
+Pada fungsi ini terdapat dua proses utama yang dijalankan berdasarkan parameter M_mode, yaitu proses pembuatan struk dan proses penutupan kasir.
+
+Pertama, jika nilai M_mode adalah "struk", maka program akan membuat struk pembayaran yang berisi nama pelanggan, daftar menu yang dipesan, jumlah pesanan, harga setiap menu, subtotal, diskon, voucher, biaya layanan, dan total pembayaran.
+
+Kedua, program menggunakan perulangan for untuk memeriksa setiap menu yang dipesan pelanggan. Jika jumlah pesanan lebih dari nol, maka program akan menghitung harga berdasarkan jumlah pesanan dikalikan dengan harga menu. Hasil perhitungan tersebut kemudian dimasukkan ke dalam struk pembayaran.
+
+Ketiga, setelah seluruh rincian pembayaran selesai dibuat, program akan menampilkan struk menggunakan perintah print(). Selanjutnya, struk disimpan ke dalam file laporan_warkop_walikota.txt menggunakan perintah open() dengan mode "a" dan write(). Mode tersebut digunakan agar transaksi baru dapat ditambahkan tanpa menghapus data transaksi sebelumnya.
+
+Keempat, jika nilai M_mode adalah "tutup", maka program akan menjalankan proses perhitungan pendapatan harian. Program membuka file laporan menggunakan mode "r" untuk membaca seluruh riwayat transaksi yang telah tersimpan.
+
+Untuk melakukan perhitungan tersebut, digunakan perulangan for dan kondisi if dengan fungsi startswith() untuk mencari setiap baris yang diawali tulisan "Total Bayar: Rp.". Setelah ditemukan, fungsi split() digunakan untuk mengambil nominal pembayaran, sedangkan strip() digunakan untuk menghilangkan spasi atau karakter baris baru yang tidak diperlukan.
+
+Selanjutnya, nominal pembayaran diubah menjadi bilangan menggunakan fungsi int(), kemudian dijumlahkan ke dalam variabel pendapatan menggunakan operator +=. Setelah seluruh transaksi selesai dihitung, program menampilkan total pendapatan harian dan menutup file menggunakan perintah close().
+
+Dengan adanya fungsi ini, proses pencatatan transaksi menjadi lebih mudah karena setiap pembayaran pelanggan dapat disimpan sebagai riwayat transaksi dan total pendapatan dapat diketahui ketika kasir ditutup.
 
