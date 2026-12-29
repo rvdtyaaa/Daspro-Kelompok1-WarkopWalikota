@@ -163,10 +163,10 @@ while True:
 
         total = subtotal - diskon - voucher + biaya
 
-        muammar_laporan_harian("struk", pelanggan, jumlah, subtotal, diskon, voucher, biaya, total)
+        muam_mar_laporan_harian("struk", pelanggan, jumlah, subtotal, diskon, voucher, biaya, total)
 
     elif pilihan == "2":
-        muammar_laporan_harian("tutup", "", [], 0, 0, 0, 0, 0)
+        muam_mar_laporan_harian("tutup", "", [], 0, 0, 0, 0, 0)
         print("Kasir telah ditutup.")
         break
 
