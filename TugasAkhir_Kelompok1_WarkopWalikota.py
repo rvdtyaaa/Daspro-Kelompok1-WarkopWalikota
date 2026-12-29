@@ -81,7 +81,8 @@ def Moh_safi_i_cek_voucher(kode, pelanggan):
         return False
     else:
         return True
-# Muammar - 
+        
+# Muammar - 236250045
 def muam_mar_laporan_harian(M_mode, M_pelanggan, M_jumlah, M_subtotal, M_diskon, M_voucher, M_biaya, M_total):
     
     if M_mode == "struk":
@@ -122,3 +123,52 @@ def muam_mar_laporan_harian(M_mode, M_pelanggan, M_jumlah, M_subtotal, M_diskon,
 
 M_file = open(nama_file, "a")
 M_file.close()
+
+# PROGRAM UTAMA
+while True:
+    print("\n========== KASIR WARKOP WALIKOTA ==========")
+    print("1. Transaksi baru")
+    print("2. Tutup kasir")
+
+    pilihan = input("Pilih menu: ")
+
+    if pilihan == "1":
+        pelanggan = input("Nama pelanggan: ").strip()
+
+        if pelanggan == "":
+            print("Nama pelanggan tidak boleh kosong.")
+            continue
+
+        jumlah = raditya_proses_pesanan()
+
+        if jumlah == [0, 0, 0, 0]:
+            print("Tidak ada transaksi yang diproses.")
+            continue
+
+        subtotal = 0
+        for i in range(len(jumlah)):
+            subtotal += jumlah[i] * harga[i]
+
+        diskon, biaya = jamal_hitung_diskon_biaya(subtotal, jumlah)
+
+        voucher = 0
+        kode = input("Masukkan kode voucher (Enter jika tidak ada): ")
+
+        if kode != "":
+            if Moh_safi_i_cek_voucher(kode, pelanggan):
+                voucher = 5000
+                print("Voucher berhasil digunakan. Potongan Rp. 5000.")
+            else:
+                print("Kode voucher tidak valid.")
+
+        total = subtotal - diskon - voucher + biaya
+
+        muammar_laporan_harian("struk", pelanggan, jumlah, subtotal, diskon, voucher, biaya, total)
+
+    elif pilihan == "2":
+        muammar_laporan_harian("tutup", "", [], 0, 0, 0, 0, 0)
+        print("Kasir telah ditutup.")
+        break
+
+    else:
+        print("Pilihan tidak tersedia.")
