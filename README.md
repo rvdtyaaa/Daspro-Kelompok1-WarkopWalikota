@@ -1,5 +1,5 @@
-
-Selanjutnya, fungsi ketiga dikerjakan oleh Moh. Safi'i, yaitu fungsi Moh_safi_i_cek_voucher.
+#moh.safi'i
+fungsi ketiga dikerjakan oleh Moh. Safi'i, yaitu fungsi Moh_safi_i_cek_voucher.
 
 Fungsi ini bertugas memeriksa apakah kode voucher yang dimasukkan pelanggan valid atau tidak.
 
